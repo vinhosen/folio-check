@@ -1,4 +1,4 @@
-const CACHE_NAME = "foliocheck-pwa-v2";
+const CACHE_NAME = "foliocheck-pwa-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -6,7 +6,8 @@ const PRECACHE_URLS = [
   "./icon-192.png",
   "./icon-512.png",
   "./FolioCheck%20Logo%20picture.png",
-  "./FolioCheck%20Logo%20name.png"
+  "./FolioCheck%20Logo%20name.png",
+  "./wasm/foliocheck_core.wasm"
 ];
 
 self.addEventListener("install", (event) => {

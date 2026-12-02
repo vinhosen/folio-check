@@ -1,0 +1,15 @@
+[package]
+name = "foliocheck-core"
+version = "0.1.0"
+edition = "2021"
+description = "Client-side WebAssembly core for FolioCheck (OCR image preprocessing, Diff/Reconcile, Fuzzy Search, Insights, Formula-safe CSV)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
