@@ -1,16 +1,16 @@
-/* FolioCheck 2.0 — Spatial 7-Workspace Router & View Lifecycle Manager */
+/* FolioCheck 2.0 — Workspace Router & View Lifecycle Manager */
 (function (root) {
   "use strict";
   var FC = (root.FC = root.FC || {});
 
   var VIEWS = {
-    home: { code: "01 // WORKSPACE", title: "หน้าหลัก" },
-    checklist: { code: "02 // CHECKLIST", title: "เช็คลิสต์" },
-    "quick-ops": { code: "03 // QUICK OPS", title: "ติ๊กไว" },
-    reconcile: { code: "04 // RECONCILE", title: "เทียบไฟล์" },
-    "ocr-lab": { code: "05 // OCR LAB", title: "สแกน OCR" },
-    history: { code: "06 // HISTORY", title: "ประวัติ" },
-    sync: { code: "07 // SYNC & CONFIG", title: "ซิงค์" },
+    home: { code: "01 — หน้าหลัก", title: "หน้าหลัก" },
+    checklist: { code: "02 — เช็คลิสต์", title: "เช็คลิสต์" },
+    "quick-ops": { code: "03 — ติ๊กไว", title: "ติ๊กไว" },
+    reconcile: { code: "04 — เทียบไฟล์", title: "เทียบไฟล์" },
+    "ocr-lab": { code: "05 — OCR", title: "OCR" },
+    history: { code: "06 — ประวัติ", title: "ประวัติ" },
+    sync: { code: "07 — ซิงค์", title: "ซิงค์" },
   };
 
   var currentView = "home";
@@ -71,7 +71,15 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
-        var keys = ["home", "checklist", "quick-ops", "reconcile", "ocr-lab", "history", "sync"];
+        var keys = [
+          "home",
+          "checklist",
+          "quick-ops",
+          "reconcile",
+          "ocr-lab",
+          "history",
+          "sync",
+        ];
         var idx = parseInt(e.key, 10) - 1;
         if (idx >= 0 && idx < keys.length) {
           e.preventDefault();
@@ -82,7 +90,9 @@
       if (
         e.key === "/" &&
         currentView === "checklist" &&
-        !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement && document.activeElement.tagName) || "")
+        !/^(INPUT|TEXTAREA|SELECT)$/.test(
+          (document.activeElement && document.activeElement.tagName) || ""
+        )
       ) {
         var q = document.getElementById("q");
         if (q) {

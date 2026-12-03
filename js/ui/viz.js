@@ -1,4 +1,4 @@
-/* FolioCheck 2.0 — Interactive SVG Data Visualizations (Zero External Deps) */
+/* FolioCheck 2.0 — Flat Brutalist SVG Data Visualizations (Zero Gradients / Hard Edges) */
 (function (root) {
   "use strict";
   var FC = (root.FC = root.FC || {});
@@ -10,39 +10,33 @@
   function renderProgressRing(container, pct, done, total) {
     if (!container) return;
     var p = Math.max(0, Math.min(100, Math.round(pct || 0)));
-    var r = 26;
+    var r = 24;
     var c = 2 * Math.PI * r;
     var offset = c - (p / 100) * c;
-    var strokeColor = p === 100 ? "#B6FF5C" : "url(#fc-ring-grad)";
+    var strokeColor = p === 100 ? "var(--ok)" : "var(--accent)";
     container.innerHTML =
-      '<svg class="viz-ring-svg" viewBox="0 0 64 64" role="img" aria-label="ความคืบหน้า ' +
+      '<svg class="viz-ring-svg" viewBox="0 0 60 60" role="img" aria-label="ความคืบหน้า ' +
       p +
       '%">' +
-      "<defs>" +
-      '<linearGradient id="fc-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">' +
-      '<stop offset="0%" stop-color="#00D5E8"/>' +
-      '<stop offset="100%" stop-color="#B6FF5C"/>' +
-      "</linearGradient>" +
-      "</defs>" +
-      '<circle cx="32" cy="32" r="' +
+      '<circle cx="30" cy="30" r="' +
       r +
-      '" fill="none" stroke="var(--bd)" stroke-width="6"/>' +
-      '<circle class="viz-ring-progress" cx="32" cy="32" r="' +
+      '" fill="none" stroke="var(--bd)" stroke-width="5"/>' +
+      '<circle class="viz-ring-progress" cx="30" cy="30" r="' +
       r +
       '" fill="none" stroke="' +
       strokeColor +
-      '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' +
+      '" stroke-width="5" stroke-linecap="butt" stroke-dasharray="' +
       c.toFixed(2) +
       '" stroke-dashoffset="' +
       offset.toFixed(2) +
-      '" transform="rotate(-90 32 32)"/>' +
-      '<text x="32" y="35" text-anchor="middle" fill="var(--t1)" font-family="var(--mono)" font-size="12" font-weight="700">' +
+      '" transform="rotate(-90 30 30)"/>' +
+      '<text x="30" y="34" text-anchor="middle" fill="var(--t1)" font-family="var(--mono)" font-size="11" font-weight="700">' +
       p +
       "%</text>" +
       "</svg>" +
       '<div style="min-width:0">' +
-      '<div class="mono" style="font-size:10.5px;color:var(--t2);text-transform:uppercase;letter-spacing:.08em">VERIFIED RATIO</div>' +
-      '<div class="disp" style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums">' +
+      '<div class="mono" style="font-size:10.5px;color:var(--t2);text-transform:uppercase;letter-spacing:.08em">RATIO</div>' +
+      '<div class="disp" style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">' +
       done +
       " / " +
       total +
@@ -81,7 +75,9 @@
             "</span>" +
             '<div class="viz-bar-track"><div class="viz-bar-fill" style="width:' +
             pct +
-            '%"></div></div>' +
+            '%;background:' +
+            (pct === 100 ? "var(--ok)" : "var(--accent)") +
+            '"></div></div>' +
             '<span class="mono" style="color:var(--t2)">' +
             c +
             "/" +
@@ -151,8 +147,8 @@
 
   function renderInsightsChart(container, steps, counts, total) {
     if (!container || !steps || !steps.length || !total) return "";
-    var barH = 14;
-    var gap = 8;
+    var barH = 12;
+    var gap = 6;
     var h = steps.length * (barH + gap);
     var svgRows = steps
       .map(function (st, idx) {
@@ -163,11 +159,11 @@
           '<g transform="translate(0,' +
           y +
           ')">' +
-          '<rect x="0" y="2" width="100%" height="10" rx="3" fill="var(--bg)" stroke="var(--bd)"/>' +
+          '<rect x="0" y="2" width="100%" height="8" fill="var(--bd)"/>' +
           '<rect x="0" y="2" width="' +
           wPct +
-          '%" height="10" rx="3" fill="' +
-          (wPct === 100 ? "#B6FF5C" : "#00D5E8") +
+          '%" height="8" fill="' +
+          (wPct === 100 ? "var(--ok)" : "var(--accent)") +
           '"/>' +
           "</g>"
         );

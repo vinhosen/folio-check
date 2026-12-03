@@ -1,4 +1,4 @@
-/* FolioCheck 2.0 — Presentation Controller for All 7 Workspaces & Layered Modals */
+/* FolioCheck 2.0 — Presentation Controller for All 7 Workspaces & Modals */
 (function (root) {
   "use strict";
   var FC = (root.FC = root.FC || {});
@@ -59,7 +59,7 @@
     });
   }
 
-  /* === Theme Management (Dark Default + Preserves att:theme) === */
+  /* === Theme Management (Dark #101010 Default + Preserves att:theme) === */
   function currentTheme() {
     return (
       document.documentElement.getAttribute("data-theme") ||
@@ -80,15 +80,15 @@
       localStorage.setItem(S.CONSTS.THEME_KEY, t);
     } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "light" ? "#EDF2F7" : "#080D17");
+    if (meta) meta.setAttribute("content", t === "light" ? "#F3F0E8" : "#101010");
     var lbl = $("sync-theme-lbl");
-    if (lbl) lbl.textContent = t === "light" ? "Light Mode (Paper)" : "Dark Mode (Void)";
+    if (lbl) lbl.textContent = t === "light" ? "Light (#F3F0E8)" : "Dark (#101010)";
     document.querySelectorAll("[data-set-theme]").forEach(function (b) {
       b.classList.toggle("p", b.dataset.setTheme === t);
     });
   }
 
-  /* === Telemetry & Nav Badges === */
+  /* === Nav Badges & Diagnostics === */
   function updateTelemetry() {
     var d = S.data;
     var rowCnt = d.D.length;
@@ -109,23 +109,22 @@
     var wasmReady = !!(FC.wasm && FC.wasm.ready);
     var railWasm = $("rail-wasm-pill");
     if (railWasm) {
-      railWasm.textContent = wasmReady ? "WASM v" + FC.wasm.version : "JS FALLBACK";
-      railWasm.className = "tele-pill " + (wasmReady ? "ok" : "cyan");
+      railWasm.textContent = wasmReady ? "Rust WASM v" + FC.wasm.version : "JS Fallback";
     }
     var diagWasm = $("diag-wasm");
     if (diagWasm) {
       diagWasm.textContent = wasmReady
-        ? "ACTIVE · Rust WebAssembly v" + FC.wasm.version + " (Zero-Dep)"
-        : "ACTIVE · Pure JS Fallback Engine";
+        ? "Rust WebAssembly v" + FC.wasm.version
+        : "JS Fallback";
     }
     var diagOffline = $("diag-offline");
     if (diagOffline) {
       diagOffline.textContent =
         "serviceWorker" in navigator && location.protocol !== "file:"
           ? navigator.onLine
-            ? "ONLINE · Service Worker Ready"
-            : "OFFLINE · Cached Mode"
-          : "LOCAL FILE / NO SW";
+            ? "Online (Service Worker Ready)"
+            : "Offline (Cached)"
+          : "Local File Mode";
     }
   }
 
@@ -160,9 +159,9 @@
     if (rec) {
       if (!d.HIST.length) {
         rec.innerHTML =
-          '<div class="dp" style="padding:12px 0">ยังไม่มีประวัติไฟล์ที่เคยใช้งาน</div>';
+          '<div class="dp" style="padding:14px 0">ยังไม่มีประวัติไฟล์ที่เคยใช้งาน</div>';
       } else {
-        rec.innerHTML = d.HIST.slice(0, 4)
+        rec.innerHTML = d.HIST.slice(0, 5)
           .map(function (it) {
             var m = S.histMetrics(it);
             return (
@@ -170,7 +169,7 @@
               S.esc(it.id) +
               '" tabindex="0" role="button">' +
               '<div class="hist-main">' +
-              '<div class="hist-top"><span class="hist-ext">' +
+              '<div><span class="hist-ext">' +
               S.esc(it.ext || "FILE") +
               '</span> <span class="hist-name">' +
               S.esc(it.name) +
@@ -243,7 +242,7 @@
         busyUpload(0);
         if (e && e.code === "SCANNED_PDF") {
           if ($("err")) $("err").textContent = "";
-          say("ตรวจพบ PDF แบบสแกน — กำลังเปิด OCR Laboratory อัตโนมัติ");
+          say("ตรวจพบ PDF แบบสแกน — กำลังเปิดหน้า OCR อัตโนมัติ");
           R.go("ocr-lab");
           startOcrFile(f);
           return;
@@ -450,7 +449,7 @@
                 ? S.fmtDur(it.ageMs)
                 : it.doneCount + "/" + it.totalSteps;
             return (
-              '<div class="ins-stuck-item"><span class="ins-stuck-lbl">' +
+              '<div class="ins-stuck-item"><span>' +
               (it.k + 1) +
               ". " +
               S.esc(it.label) +
@@ -732,7 +731,7 @@
 
     if (!items.length) {
       $("rr-list").innerHTML =
-        '<div class="dp" style="padding:14px;text-align:center">ไม่พบรายการที่ตรงกับคำค้นหา</div>';
+        '<div class="dp" style="padding:14px 0">ไม่พบรายการที่ตรงกับคำค้นหา</div>';
     } else {
       $("rr-list").innerHTML = items
         .map(function (k) {
@@ -747,9 +746,9 @@
               : "");
           return (
             '<div class="rr-row">' +
-            '<div class="rr-row-main"><div class="rr-row-title">' +
+            '<div><div style="font-weight:700">' +
             S.esc(S.lab(d.D[k] || [], k)) +
-            '</div><div class="rr-row-sub dp">' +
+            '</div><div class="dp">' +
             S.esc(sub) +
             "</div></div>" +
             '<button type="button" class="' +
@@ -758,7 +757,7 @@
             k +
             '" data-rrs="' +
             S.esc(sid) +
-            '" style="height:32px;font-size:12px">' +
+            '">' +
             (on ? "✓ " + S.esc(sLbl) + " (ยกเลิก)" : "ติ๊ก: " + S.esc(sLbl)) +
             "</button>" +
             "</div>"
@@ -861,7 +860,7 @@
         : "ตรงกัน";
     if (!arr.length) {
       $("diff-list").innerHTML =
-        '<div class="dp" style="padding:16px;text-align:center">ไม่มีรายการในหมวดนี้</div>';
+        '<div class="dp" style="padding:18px 0">ไม่มีรายการในหมวดนี้</div>';
       return;
     }
     $("diff-list").innerHTML =
@@ -869,7 +868,7 @@
         .slice(0, 200)
         .map(function (it, idx) {
           return (
-            '<div class="diff-row"><span class="diff-row-lbl">' +
+            '<div class="diff-row"><span>' +
             (idx + 1) +
             ". " +
             S.esc(it.label) +
@@ -882,7 +881,7 @@
         })
         .join("") +
       (arr.length > 200
-        ? '<div class="dp" style="padding:8px 12px;text-align:center">แสดง 200 จาก ' +
+        ? '<div class="dp" style="padding:10px 0">แสดง 200 จาก ' +
           arr.length +
           " รายการ</div>"
         : "");
@@ -1022,7 +1021,6 @@
     opts = opts || {};
     $("ocr-fname").textContent = file.name;
     $("ocr-err").textContent = "";
-    $("ocr-prev-wrap").classList.add("is-scanning");
     M.runOcr(file, {
       keepRot: !!opts.keepRot,
       lang: $("ocr-lang").value || "tha+eng",
@@ -1046,12 +1044,13 @@
         })
       : d.HIST;
 
-    if ($("hist-up-cnt")) $("hist-up-cnt").textContent = d.HIST.length + " ไฟล์";
+    if ($("hist-up-cnt"))
+      $("hist-up-cnt").textContent = d.HIST.length + " / 15 ไฟล์";
     var box = $("hist-list");
     if (!box) return;
     if (!list.length) {
       box.innerHTML =
-        '<div class="dp" style="padding:20px;text-align:center">' +
+        '<div class="dp" style="padding:20px 0">' +
         (d.HIST.length
           ? "ไม่พบประวัติที่ตรงกับคำค้นหา"
           : "ยังไม่มีประวัติไฟล์ที่เคยใช้งาน") +
@@ -1074,7 +1073,7 @@
           S.esc(it.name) +
           '">' +
           '<div class="hist-main" style="min-width:0;flex:1">' +
-          '<div class="hist-top" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
           '<span class="hist-ext">' +
           S.esc(it.ext || "FILE") +
           "</span>" +
@@ -1090,7 +1089,7 @@
           '">' +
           S.esc(S.fmtRel(it.updatedAt, now)) +
           "</span></div>" +
-          '<div class="pbw" style="margin-top:6px;height:6px"><i style="width:' +
+          '<div class="pbw" style="margin-top:8px;height:4px"><i style="width:' +
           m.pct +
           '%"></i></div>' +
           "</div>" +
@@ -1146,7 +1145,7 @@
     if (!box) return;
     if (!d.WF_TPLS.length) {
       box.innerHTML =
-        '<div class="dp">ยังไม่มีเทมเพลตส่วนตัว (สร้างได้จากปุ่มตั้งค่าโหมดในหน้า Checklist)</div>';
+        '<div class="dp">ยังไม่มีเทมเพลตส่วนตัว (สร้างได้จากปุ่มตั้งค่าโหมดในหน้าเช็คลิสต์)</div>';
       return;
     }
     box.innerHTML = d.WF_TPLS.map(function (t) {
@@ -1154,9 +1153,9 @@
         '<div class="rr-row">' +
         '<div><b>' +
         S.esc(t.name) +
-        '</b> <span class="tag-code">' +
+        '</b> <span class="mono dp">(' +
         t.steps.length +
-        " ขั้น</span>" +
+        " ขั้น)</span>" +
         '<div class="dp" style="margin-top:2px">' +
         t.steps
           .map(function (s, i) {
@@ -1172,7 +1171,7 @@
     }).join("");
   }
 
-  /* === Layered Modals: Workflow (#wfdlg) & Row Tag/Note (#mdlg) === */
+  /* === Modals: Workflow (#wfdlg) & Row Tag/Note (#mdlg) === */
   var WF_DRAFT = null;
   var META_ROW_K = null;
   var META_TAG = "normal";
@@ -1810,10 +1809,7 @@
     FC.events.on("rr:cam-box", function (info) {
       var box = $("rr-cam-box");
       var btn = $("rr-cam-btn");
-      if (box) {
-        box.classList.toggle("hide", !info.open);
-        box.classList.toggle("is-live", !!info.open);
-      }
+      if (box) box.classList.toggle("hide", !info.open);
       if (btn) btn.setAttribute("aria-pressed", info.open ? "true" : "false");
     });
     FC.events.on("rr:cam-msg", function (info) {
@@ -2032,16 +2028,11 @@
       showOcrPreview(info.url, info.meta);
     });
     FC.events.on("ocr:done", function (info) {
-      $("ocr-prev-wrap").classList.remove("is-scanning");
       $("ocr-text").value = info.text || "";
     });
     FC.events.on("ocr:error", function (info) {
-      $("ocr-prev-wrap").classList.remove("is-scanning");
       $("ocr-err").textContent = info.message || "ไม่สามารถอ่านข้อความได้";
       $("ocr-prog").classList.add("hide");
-    });
-    FC.events.on("ocr:stopped", function () {
-      if ($("ocr-prev-wrap")) $("ocr-prev-wrap").classList.remove("is-scanning");
     });
 
     /* History (Home recent + Full Ledger) */

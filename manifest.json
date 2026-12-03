@@ -2,12 +2,12 @@
   "id": "./",
   "name": "FolioCheck",
   "short_name": "FolioCheck",
-  "description": "FolioCheck 2.0 — Experimental Intelligence Checklist, OCR & Reconcile Workspace",
+  "description": "FolioCheck — Client-Side Checklist, OCR & Reconcile Workspace",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080D17",
-  "theme_color": "#080D17",
+  "background_color": "#101010",
+  "theme_color": "#101010",
   "icons": [
     {
       "src": "./icon-192.png",

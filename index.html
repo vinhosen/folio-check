@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.sheetjs.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; child-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>FolioCheck 2.0 — Experimental Intelligence Workspace</title>
-<meta name="theme-color" content="#080D17">
+<title>FolioCheck — Document Checklist Workspace</title>
+<meta name="theme-color" content="#101010">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./FolioCheck%20Logo%20picture.png">
 <link rel="apple-touch-icon" href="./FolioCheck%20Logo%20picture.png">
@@ -18,7 +18,7 @@
     var th=(t==="light"||t==="dark")?t:"dark";
     document.documentElement.setAttribute("data-theme",th);
     var m=document.querySelector('meta[name="theme-color"]');
-    if(m)m.setAttribute("content",th==="light"?"#EDF2F7":"#080D17");
+    if(m)m.setAttribute("content",th==="light"?"#F3F0E8":"#101010");
   }catch(e){}
 })();
 </script>
@@ -35,173 +35,138 @@
 </head>
 <body>
 
-<div class="fc-shell">
-  <!-- Desktop Left Spatial Command Rail -->
-  <aside class="fc-rail" aria-label="เมนูหลัก">
-    <button id="home-btn" class="rail-brand" type="button" aria-label="กลับหน้าหลัก FolioCheck 2.0">
-      <img class="rail-brand-logo" src="./FolioCheck%20Logo%20picture.png" alt="" width="32" height="32">
-      <div class="rail-brand-txt">
-        <span class="rail-brand-name">FolioCheck</span>
-        <span class="rail-brand-ver">2.0 // INTELLIGENCE</span>
-      </div>
+<div class="fc-frame">
+  <!-- Flat Top Masthead -->
+  <header class="hd">
+    <button id="home-btn" class="brand-lockup" type="button" aria-label="กลับหน้าหลัก FolioCheck">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-word">FOLIOCHECK</span>
     </button>
+    <span class="hd-sep" aria-hidden="true"></span>
+    <span id="hd-coord" class="hd-coord">01 — หน้าหลัก</span>
+    <span class="hdoc" id="hdoc"></span>
+    <span class="hd-spacer"></span>
+    <span id="sv" class="hd-status" role="status" aria-live="polite"></span>
+    <button id="hist-btn" class="hbtn" type="button" aria-label="ประวัติไฟล์" title="ประวัติไฟล์ที่เคยใช้งาน">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      <span class="hbtn-tx">ประวัติ</span>
+      <span id="hist-cnt" class="hcnt hide">0</span>
+    </button>
+    <button id="sync-btn" class="hbtn" type="button" data-state="off" aria-label="ซิงค์ข้ามอุปกรณ์" title="ซิงค์ข้ามอุปกรณ์ (GitHub Gist)">
+      <span class="sdot" aria-hidden="true"></span>
+      <span class="hbtn-tx" id="sync-lbl">ซิงค์</span>
+    </button>
+    <button id="thm" class="ib" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+      <svg class="thm-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="thm-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </header>
 
-    <div class="rail-section-lbl">MODULES // 01–07</div>
-    <nav class="rail-nav" aria-label="พื้นที่ทำงาน">
-      <button type="button" class="nav-item active" data-nav="home">
-        <span class="nav-code">01</span>
-        <span class="nav-lbl">หน้าหลัก (Workspace)</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="checklist">
-        <span class="nav-code">02</span>
-        <span class="nav-lbl">เช็คลิสต์</span>
-        <span class="nav-badge" id="nav-cnt-checklist">—</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="quick-ops">
-        <span class="nav-code">03</span>
-        <span class="nav-lbl">ติ๊กไว / สแกน</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="reconcile">
-        <span class="nav-code">04</span>
-        <span class="nav-lbl">เทียบไฟล์</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="ocr-lab">
-        <span class="nav-code">05</span>
-        <span class="nav-lbl">OCR Laboratory</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="history">
-        <span class="nav-code">06</span>
-        <span class="nav-lbl">ประวัติไฟล์</span>
-        <span class="nav-badge" id="nav-cnt-history">0</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="sync">
-        <span class="nav-code">07</span>
-        <span class="nav-lbl">ซิงค์ &amp; ตั้งค่า</span>
-      </button>
-    </nav>
+  <div class="fc-body">
+    <!-- Left Editorial Index Rail -->
+    <aside class="fc-rail" aria-label="เมนูพื้นที่ทำงาน">
+      <nav class="rail-nav">
+        <button type="button" class="nav-item active" data-nav="home">
+          <span class="nav-code">01</span>
+          <span class="nav-lbl">หน้าหลัก</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="checklist">
+          <span class="nav-code">02</span>
+          <span class="nav-lbl">เช็คลิสต์</span>
+          <span class="nav-badge" id="nav-cnt-checklist">—</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="quick-ops">
+          <span class="nav-code">03</span>
+          <span class="nav-lbl">ติ๊กไว / สแกน</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="reconcile">
+          <span class="nav-code">04</span>
+          <span class="nav-lbl">เทียบไฟล์</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="ocr-lab">
+          <span class="nav-code">05</span>
+          <span class="nav-lbl">OCR</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="history">
+          <span class="nav-code">06</span>
+          <span class="nav-lbl">ประวัติไฟล์</span>
+          <span class="nav-badge" id="nav-cnt-history">0</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="sync">
+          <span class="nav-code">07</span>
+          <span class="nav-lbl">ซิงค์และตั้งค่า</span>
+        </button>
+      </nav>
 
-    <div class="rail-telemetry" aria-label="สถานะเอนจิน">
-      <div class="tele-row">
-        <span>ENGINE</span>
-        <span id="rail-wasm-pill" class="tele-pill cyan">LOADING</span>
+      <div class="rail-foot">
+        <div class="rail-foot-line"><span>CORE</span><span id="rail-wasm-pill">Loading</span></div>
+        <div class="rail-foot-line"><span>STORAGE</span><span>LocalOnly</span></div>
       </div>
-      <div class="tele-row">
-        <span>PRIVACY</span>
-        <span class="tele-pill ok">100% LOCAL</span>
-      </div>
-    </div>
-  </aside>
+    </aside>
 
-  <!-- Main Workspace Column -->
-  <div class="fc-main-wrap">
-    <header class="hd">
-      <button class="hd-mobile-brand" type="button" data-nav="home" aria-label="FolioCheck หน้าหลัก">
-        <img class="rail-brand-logo" src="./FolioCheck%20Logo%20picture.png" alt="" width="28" height="28">
-        <span class="disp" style="font-weight:700;font-size:15px">FolioCheck</span>
-      </button>
-      <span id="hd-coord" class="hd-coord">01 // WORKSPACE</span>
-      <span class="hdoc" id="hdoc"></span>
-      <span class="hd-spacer"></span>
-      <span id="sv" class="hd-status" role="status" aria-live="polite"></span>
-      <button id="hist-btn" class="hbtn" type="button" aria-label="ประวัติไฟล์" title="ประวัติไฟล์ที่เคยใช้งาน">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-        <span class="hbtn-tx">ประวัติ</span>
-        <span id="hist-cnt" class="hcnt hide">0</span>
-      </button>
-      <button id="sync-btn" class="hbtn" type="button" data-state="off" aria-label="ซิงค์ข้ามอุปกรณ์" title="ซิงค์ข้ามอุปกรณ์ (GitHub Gist)">
-        <span class="sdot" aria-hidden="true"></span>
-        <span class="hbtn-tx" id="sync-lbl">ซิงค์</span>
-      </button>
-      <button id="thm" class="ib" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
-        <svg class="thm-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="thm-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
-    </header>
-
+    <!-- Main Stage -->
     <main class="mn">
-      <!-- 01 // HOME / WORKSPACE -->
+      <!-- 01 // HOME: Asymmetric Poster + Monolith Drop + Raw Ledger -->
       <section class="ws-view active" data-view="home" aria-label="หน้าหลักและนำเข้าไฟล์">
-        <div class="ws-head">
-          <div>
-            <div class="ws-kicker">01 // DOCUMENT INTELLIGENCE WORKSPACE</div>
-            <h1 class="ws-title">นำเข้าและประมวลผลเช็คลิสต์ในเบราว์เซอร์</h1>
-            <p class="ws-sub">ประมวลผลแบบ 100% Client-Side บน Rust/WASM &amp; LocalStorage ไม่ส่งข้อมูลเอกสารออกนอกเครื่อง</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" data-nav="ocr-lab">เปิด OCR Lab</button>
-            <button type="button" data-nav="sync">ตั้งค่าซิงค์ / QR</button>
-          </div>
-        </div>
+        <div class="ws-home-grid">
+          <div class="home-poster">
+            <div>
+              <div class="ws-index">01 — WORKSPACE</div>
+              <h1 class="home-display">ตรวจสอบเอกสาร.<br>ประมวลผลในเครื่อง 100%.</h1>
+              <p class="ws-sub">นำเข้าไฟล์ Excel, CSV, PDF หรือภาพถ่ายเอกสาร เพื่อตรวจสอบหลายขั้นตอน เทียบยอดระหว่างไฟล์ และซิงค์ผ่าน Private GitHub Gist</p>
+            </div>
 
-        <div id="resume-slot"></div>
-
-        <div id="home-active-card" class="active-session-card hide">
-          <div>
-            <div class="mono" style="font-size:11px;color:var(--ok);letter-spacing:.08em">ACTIVE WORKSHEET</div>
-            <div id="home-active-name" class="disp" style="font-size:16px;font-weight:700"></div>
-            <div id="home-active-meta" class="dp"></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" id="home-open-chk" class="sig">เปิดเช็คลิสต์</button>
-            <button type="button" data-nav="quick-ops">ติ๊กไว / สแกน</button>
-            <button type="button" data-nav="reconcile">เทียบไฟล์</button>
-          </div>
-        </div>
-
-        <div class="swiss-home">
-          <div id="up" class="upw">
-            <div id="drop" class="drop" tabindex="0" role="button" aria-label="เลือกหรือลากไฟล์มาวาง">
-              <div class="drop-ic" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div id="resume-slot"></div>
+              <div id="home-active-card" class="active-session-bar hide">
+                <div>
+                  <div class="section-label" style="color:var(--ok)">กำลังเปิดอยู่</div>
+                  <div id="home-active-name" class="disp" style="font-size:17px;font-weight:700"></div>
+                  <div id="home-active-meta" class="dp"></div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" id="home-open-chk" class="p">เปิดเช็คลิสต์</button>
+                  <button type="button" data-nav="quick-ops">ติ๊กไว</button>
+                  <button type="button" data-nav="reconcile">เทียบไฟล์</button>
+                </div>
               </div>
-              <h2>ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์</h2>
-              <p class="dp">รองรับ Excel, CSV, PDF ข้อความ, PDF แบบสแกน (OCR อัตโนมัติ) และรูปภาพ</p>
+            </div>
+          </div>
+
+          <div id="up" class="upw home-monolith">
+            <div id="drop" class="drop" tabindex="0" role="button" aria-label="เลือกหรือลากไฟล์มาวาง">
+              <span class="drop-kicker">INPUT / DROP FILE</span>
+              <h2>ลากไฟล์มาวาง หรือคลิกเพื่อเลือก</h2>
+              <p class="dp">รองรับตาราง Excel, CSV, PDF ข้อความ, PDF สแกน และรูปภาพ (สลับเข้า OCR ให้อัตโนมัติ)</p>
               <button class="p" type="button">เลือกไฟล์จากเครื่อง</button>
               <input type="file" id="file" accept=".xlsx,.xls,.csv,.pdf" class="hide">
-              <div class="fm"><span>XLSX</span><span>XLS</span><span>CSV</span><span>PDF</span><span>OCR IMAGE</span></div>
+              <div class="fm"><span>XLSX</span><span>XLS</span><span>CSV</span><span>PDF</span><span>IMAGE</span></div>
             </div>
 
-            <div class="quick-actions-grid">
-              <button id="ocr-btn" type="button" title="สแกนรายชื่อจากรูปภาพด้วย OCR ในเบราว์เซอร์">
-                <span>สแกนรูปภาพ / PDF เป็นเช็คลิสต์ (OCR)</span>
-              </button>
-              <button id="ocr-snap-btn" class="sig" type="button" title="เปิดกล้องมือถือถ่ายภาพเพื่อสแกนเป็นเช็คลิสต์ทันที">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                <span>ถ่ายรูปสแกน (กล้องมือถือ)</span>
-              </button>
+            <div class="home-actions-row">
+              <button id="ocr-btn" type="button" title="สแกนรายชื่อจากรูปภาพด้วย OCR ในเบราว์เซอร์">สแกนรูปภาพ / PDF (OCR)</button>
+              <button id="ocr-snap-btn" type="button" title="เปิดกล้องมือถือถ่ายภาพเพื่อสแกนเป็นเช็คลิสต์ทันที">ถ่ายรูปสแกน (กล้องมือถือ)</button>
             </div>
-            <div id="err" class="no" role="alert" style="margin-top:10px"></div>
+            <div id="err" class="no" role="alert"></div>
           </div>
+        </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px">
-            <div class="cd">
-              <div class="cd-hdr">
-                <span class="cd-title">ประวัติล่าสุด <span class="tag-code">LOCAL LEDGER</span></span>
-                <button type="button" data-nav="history" style="height:28px;min-height:28px;font-size:12px">ดูทั้งหมด</button>
-              </div>
-              <div id="home-recent-list" class="hist-list"></div>
-            </div>
-
-            <div class="cd-glass">
-              <div class="mono" style="font-size:11px;color:var(--ac);letter-spacing:.1em;margin-bottom:8px">WORKSPACE ARCHITECTURE</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px">
-                <div><span class="mono" style="color:var(--t3)">02</span> เช็คลิสต์หลายขั้นตอน</div>
-                <div><span class="mono" style="color:var(--t3)">03</span> ติ๊กไว + สแกน QR/Barcode</div>
-                <div><span class="mono" style="color:var(--t3)">04</span> เทียบไฟล์ &amp; กระทบยอด</div>
-                <div><span class="mono" style="color:var(--t3)">05</span> OCR ไทย/อังกฤษ (Best)</div>
-              </div>
-            </div>
+        <div class="home-recent-band">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <span class="section-label">ประวัติล่าสุด</span>
+            <button type="button" data-nav="history" style="height:30px;min-height:30px;font-size:12px">ดูทั้งหมด</button>
           </div>
+          <div id="home-recent-list" class="hist-list"></div>
         </div>
       </section>
 
-      <!-- 02 // CHECKLIST WORKSPACE -->
+      <!-- 02 // CHECKLIST: De-Boxed Metric Band + Split Matrix & Drawer -->
       <section class="ws-view" data-view="checklist" aria-label="พื้นที่ตรวจเช็คลิสต์">
-        <div id="chk-empty" class="cd" style="text-align:center;padding:40px 20px">
-          <div class="ws-kicker">02 // NO ACTIVE DATASET</div>
-          <h2 class="disp" style="font-size:20px;margin:6px 0">ยังไม่ได้เปิดไฟล์เช็คลิสต์</h2>
-          <p class="dp" style="margin-bottom:16px">นำเข้าไฟล์ใหม่จากหน้าหลัก หรือเลือกไฟล์จากประวัติเพื่อเริ่มตรวจสอบ</p>
-          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <div id="chk-empty" class="blk" style="padding:36px 24px">
+          <div class="ws-index">02 — CHECKLIST</div>
+          <h2 class="disp" style="font-size:22px;margin:6px 0">ยังไม่ได้เปิดไฟล์เช็คลิสต์</h2>
+          <p class="dp" style="margin-bottom:18px">นำเข้าไฟล์ใหม่จากหน้าหลัก หรือเปิดไฟล์ที่เคยตรวจสอบจากประวัติ</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="p" data-nav="home">ไปหน้าหลัก / อัปโหลดไฟล์</button>
             <button type="button" data-nav="history">เปิดจากประวัติ</button>
             <button type="button" data-nav="ocr-lab">สแกนจากภาพ (OCR)</button>
@@ -211,7 +176,7 @@
         <div id="app" class="hide">
           <div class="ws-head">
             <div>
-              <div class="ws-kicker">02 // VERIFICATION MATRIX</div>
+              <div class="ws-index">02 — CHECKLIST</div>
               <h1 id="title" class="ws-title">เช็คชื่อ / เช็ครายการ</h1>
               <p id="sub" class="ws-sub"></p>
             </div>
@@ -221,12 +186,12 @@
             </div>
           </div>
 
-          <section class="kp" aria-label="ภาพรวม">
-            <div class="cd kp-ring-card" id="viz-ring"></div>
-            <div class="cd k"><span>รายการทั้งหมด</span><b id="lt">0</b></div>
-            <div class="cd k"><span>ตรวจสอบแล้ว</span><b id="lc" class="ok">0</b></div>
-            <div class="cd k"><span>ยังไม่ตรวจสอบ</span><b id="lu">0</b></div>
-            <div class="cd k">
+          <section class="metric-band" aria-label="ภาพรวม">
+            <div class="metric-cell metric-ring-cell" id="viz-ring"></div>
+            <div class="metric-cell"><span>รายการทั้งหมด</span><b id="lt">0</b></div>
+            <div class="metric-cell"><span>ตรวจสอบแล้ว</span><b id="lc" class="ok">0</b></div>
+            <div class="metric-cell"><span>ยังไม่ตรวจสอบ</span><b id="lu">0</b></div>
+            <div class="metric-cell">
               <span>ความคืบหน้า</span>
               <div class="k-bar-row">
                 <b id="pct">0%</b>
@@ -235,8 +200,8 @@
             </div>
           </section>
 
-          <div id="chk-grid" class="swiss-checklist">
-            <section class="cd" aria-label="รายการตรวจสอบ" style="min-width:0">
+          <div id="chk-grid" class="ws-chk-split">
+            <section class="chk-main-col" aria-label="รายการตรวจสอบ">
               <div class="tb">
                 <input type="search" id="q" name="fc-filter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" aria-label="ค้นหา" placeholder="ค้นหาจากทุกคอลัมน์ (กด /)">
                 <span class="tabs" role="group" aria-label="กรองสถานะ">
@@ -276,9 +241,9 @@
               </div>
             </section>
 
-            <aside id="chk-aside" class="cd sm aside-rail">
+            <aside id="chk-aside" class="chk-drawer sm">
               <details id="sumd" open>
-                <summary>สรุปผล &amp; ส่งออกข้อมูล</summary>
+                <summary>สรุปผลและส่งออก</summary>
                 <div class="nm">
                   <div><b id="sc" class="ok">0</b><span class="dp">ตรวจแล้ว</span></div>
                   <div><b id="su">0</b><span class="dp">ยังเหลือ</span></div>
@@ -301,7 +266,7 @@
                   <ol id="lc2"></ol>
                 </details>
                 <details class="ls" id="ins-acc">
-                  <summary>สถิติเวลา &amp; คอขวด (<span id="ins-cnt">0</span>)</summary>
+                  <summary>สถิติเวลาและคอขวด (<span id="ins-cnt">0</span>)</summary>
                   <div id="ins-body" class="ins-box"></div>
                 </details>
                 <textarea id="ta" class="hide" readonly rows="8" style="width:100%;margin-top:8px"></textarea>
@@ -311,52 +276,56 @@
         </div>
       </section>
 
-      <!-- 03 // QUICK OPERATIONS -->
+      <!-- 03 // QUICK OPERATIONS: Command Terminal Top + 8:4 Split -->
       <section class="ws-view" data-view="quick-ops" aria-label="โหมดติ๊กไวและสแกน">
         <div class="ws-head">
           <div>
-            <div class="ws-kicker">03 // RAPID OPERATIONS COCKPIT</div>
-            <h1 class="ws-title">ติ๊กไว / สแกนคืน (Rapid Check-in)</h1>
-            <p class="ws-sub">ค้นหาแบบ Fuzzy (รองรับพิมพ์ผิดภาษาไทย) หรือเปิดกล้องสแกน QR / บาร์โค้ด พร้อม Undo ย้อนกลับทันที</p>
+            <div class="ws-index">03 — QUICK OPERATIONS</div>
+            <h1 class="ws-title">ติ๊กไว / สแกนคืน</h1>
+            <p class="ws-sub">พิมพ์ค้นหาหรือสแกน QR / บาร์โค้ดเพื่อติ๊กทันที พร้อมประวัติ Undo ย้อนกลับ</p>
           </div>
           <button type="button" data-nav="checklist">กลับไปตารางเช็คลิสต์</button>
         </div>
 
-        <div id="rr-empty" class="cd" style="text-align:center;padding:36px 20px">
+        <div id="rr-empty" class="blk" style="padding:36px 24px">
           <p class="dp" style="margin-bottom:14px">กรุณาเปิดไฟล์เช็คลิสต์ก่อนใช้งานโหมดติ๊กไว</p>
           <button type="button" class="p" data-nav="home">ไปหน้าหลักเพื่อเลือกไฟล์</button>
         </div>
 
-        <div id="rr-cockpit" class="swiss-split hide">
-          <div class="cd">
-            <div class="cd-hdr">
-              <span class="cd-title">INPUT &amp; SCANNER <span class="tag-code">FUZZY + BARCODE</span></span>
+        <div id="rr-cockpit" class="hide">
+          <div class="rr-terminal-bar">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:8px">
+                <label for="rr-step" class="dp">ขั้นตอนเป้าหมาย</label>
+                <span class="selw">
+                  <select id="rr-step"></select>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                </span>
+              </div>
+              <label class="wf-meta-chk">
+                <input type="checkbox" id="rr-auto" checked>
+                <span>กด Enter ติ๊กทันที</span>
+              </label>
             </div>
-            <div class="sync-sec">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-                <div style="display:flex;align-items:center;gap:8px">
-                  <label for="rr-step" class="dp">ขั้นตอนเป้าหมาย</label>
-                  <span class="selw">
-                    <select id="rr-step"></select>
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                  </span>
-                </div>
-                <label class="wf-meta-chk">
-                  <input type="checkbox" id="rr-auto" checked>
-                  <span>กด Enter ติ๊กทันที</span>
-                </label>
-              </div>
 
-              <div class="rr-inp-wrap">
-                <input id="rr-q" class="rr-inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ชื่อ, รหัส, เลขลำดับ หรือสแกนบาร์โค้ด แล้วกด Enter...">
-                <button type="button" id="rr-cam-btn" class="rr-cam-btn" aria-label="เปิดกล้องสแกน QR / บาร์โค้ด" title="เปิด/ปิดกล้องสแกน QR / บาร์โค้ด" aria-pressed="false">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
-                </button>
-              </div>
+            <div class="rr-inp-wrap">
+              <input id="rr-q" class="rr-inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ชื่อ, รหัส, เลขลำดับ หรือสแกนบาร์โค้ด แล้วกด Enter...">
+              <button type="button" id="rr-cam-btn" class="rr-cam-btn p" aria-label="เปิดกล้องสแกน QR / บาร์โค้ด" title="เปิด/ปิดกล้องสแกน QR / บาร์โค้ด" aria-pressed="false">
+                สแกนกล้อง
+              </button>
+            </div>
+            <div id="rr-status" class="rr-status">พร้อมรับข้อมูล — พิมพ์ค้นหาหรือสแกนเพื่อทำรายการ</div>
+          </div>
 
+          <div class="ws-rr-split">
+            <div>
+              <div class="section-label" style="margin-bottom:8px">รายการที่ตรงกัน</div>
+              <div id="rr-list" class="rr-list"></div>
+            </div>
+
+            <div class="rr-side-col">
               <div id="rr-cam-box" class="rr-cam-box hide">
                 <video id="rr-cam-vid" class="rr-cam-vid" playsinline muted autoplay></video>
-                <div class="scan-beam" aria-hidden="true"></div>
                 <div class="rr-cam-guide" aria-hidden="true"></div>
                 <div class="rr-cam-bar">
                   <span id="rr-cam-msg">กำลังเปิดกล้อง…</span>
@@ -364,86 +333,72 @@
                 </div>
               </div>
 
-              <div id="rr-status" class="rr-status">พร้อมรับข้อมูล — พิมพ์ค้นหาหรือสแกนเพื่อทำรายการ</div>
-
               <div id="rr-log-wrap" class="hide">
-                <div class="dp" style="margin-bottom:6px">ประวัติล่าสุดในรอบนี้ (Undo Log)</div>
+                <div class="section-label" style="margin-bottom:8px">ประวัติล่าสุดในรอบนี้ (Undo)</div>
                 <div id="rr-log" class="rr-log"></div>
               </div>
             </div>
           </div>
-
-          <div class="cd">
-            <div class="cd-hdr">
-              <span class="cd-title">MATCH CANDIDATES <span class="tag-code">TOP 10</span></span>
-            </div>
-            <div id="rr-list" class="rr-list"></div>
-          </div>
         </div>
       </section>
 
-      <!-- 04 // FILE COMPARISON / RECONCILE -->
+      <!-- 04 // RECONCILE: Mapping Strip + Oversized Delta Band + Diff Ledger -->
       <section class="ws-view" data-view="reconcile" aria-label="เปรียบเทียบไฟล์และกระทบยอด">
         <div class="ws-head">
           <div>
-            <div class="ws-kicker">04 // DIFF &amp; RECONCILIATION STUDIO</div>
-            <h1 class="ws-title">เปรียบเทียบไฟล์ / กระทบยอด (Reconcile)</h1>
-            <p class="ws-sub">ค้นหารายการที่ตรงกัน (Matched), เพิ่มใหม่ (Added) และหายไป (Removed) โดยคงสถานะที่ติ๊กไว้เดิมทั้งหมด</p>
+            <div class="ws-index">04 — FILE COMPARISON</div>
+            <h1 class="ws-title">เปรียบเทียบไฟล์ / กระทบยอด</h1>
+            <p class="ws-sub">ตรวจสอบรายการที่ตรงกัน เพิ่มใหม่ และหายไป โดยไม่ล้างสถานะที่ติ๊กไว้เดิม</p>
           </div>
           <button type="button" data-nav="checklist">กลับไปตารางเช็คลิสต์</button>
         </div>
 
-        <div id="diff-no-file" class="cd" style="text-align:center;padding:36px 20px">
+        <div id="diff-no-file" class="blk" style="padding:36px 24px">
           <p class="dp" style="margin-bottom:14px">กรุณาเปิดไฟล์หลักในเช็คลิสต์ก่อนเปรียบเทียบ</p>
           <button type="button" class="p" data-nav="home">ไปหน้าหลักเพื่อเลือกไฟล์</button>
         </div>
 
-        <div id="diff-studio" class="sync-sec hide">
-          <div class="cd">
-            <div class="cd-hdr">
-              <span class="cd-title">SOURCE &amp; COLUMN MAPPING <span class="tag-code">WASM DIFF</span></span>
+        <div id="diff-studio" class="hide">
+          <div class="diff-mapping-strip">
+            <div>
+              <label class="dp" for="diff-hist-sel" style="display:block;margin-bottom:4px">เลือกจากประวัติ</label>
+              <span class="selw" style="width:100%">
+                <select id="diff-hist-sel" style="width:100%"><option value="">— เลือกไฟล์จากประวัติ —</option></select>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
             </div>
-            <div class="diff-src">
-              <div>
-                <label class="dp" for="diff-hist-sel" style="display:block;margin-bottom:4px">เลือกจากประวัติ</label>
-                <span class="selw" style="width:100%">
-                  <select id="diff-hist-sel" style="width:100%"><option value="">— เลือกไฟล์จากประวัติ —</option></select>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                </span>
-              </div>
-              <div>
-                <span class="dp" style="display:block;margin-bottom:4px">หรืออัปโหลดไฟล์ใหม่</span>
-                <button type="button" id="diff-pick-btn" style="width:100%">เลือกไฟล์เทียบ (.xlsx/.csv/.pdf)</button>
-                <input type="file" id="diff-file" accept=".xlsx,.xls,.csv,.pdf" class="hide">
-              </div>
-              <div>
-                <label class="dp" for="diff-col" style="display:block;margin-bottom:4px">คอลัมน์หลัก (ชีตปัจจุบัน)</label>
-                <span class="selw" style="width:100%">
-                  <select id="diff-col" style="width:100%"></select>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                </span>
-              </div>
-              <div>
-                <label class="dp" for="diff-ocol" style="display:block;margin-bottom:4px">คอลัมน์หลัก (ไฟล์ที่นำมาเทียบ)</label>
-                <span class="selw" style="width:100%">
-                  <select id="diff-ocol" style="width:100%"><option value="0">คอลัมน์ 1</option></select>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                </span>
-              </div>
+            <div>
+              <span class="dp" style="display:block;margin-bottom:4px">หรืออัปโหลดไฟล์ใหม่</span>
+              <button type="button" id="diff-pick-btn" style="width:100%">เลือกไฟล์เทียบ (.xlsx/.csv/.pdf)</button>
+              <input type="file" id="diff-file" accept=".xlsx,.xls,.csv,.pdf" class="hide">
+            </div>
+            <div>
+              <label class="dp" for="diff-col" style="display:block;margin-bottom:4px">คอลัมน์หลัก (ชีตปัจจุบัน)</label>
+              <span class="selw" style="width:100%">
+                <select id="diff-col" style="width:100%"></select>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
+            </div>
+            <div>
+              <label class="dp" for="diff-ocol" style="display:block;margin-bottom:4px">คอลัมน์หลัก (ไฟล์เทียบ)</label>
+              <span class="selw" style="width:100%">
+                <select id="diff-ocol" style="width:100%"><option value="0">คอลัมน์ 1</option></select>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
             </div>
           </div>
 
-          <div id="diff-empty" class="cd dp" style="text-align:center;padding:28px">
+          <div id="diff-empty" class="dp" style="padding:28px 0">
             เลือกไฟล์จากประวัติหรืออัปโหลดไฟล์เพื่อเริ่มเปรียบเทียบ
           </div>
 
-          <div id="diff-res" class="cd hide" style="display:flex;flex-direction:column;gap:14px">
+          <div id="diff-res" class="hide" style="display:flex;flex-direction:column;gap:14px">
             <div class="dp" id="diff-meta"></div>
             <div id="diff-viz"></div>
-            <div class="diff-kpis">
-              <div class="diff-kpi k-match"><span>ตรงกัน (Matched)</span><b id="diff-m-cnt">0</b></div>
-              <div class="diff-kpi k-add"><span>เพิ่มใหม่ (Added)</span><b id="diff-a-cnt">0</b></div>
-              <div class="diff-kpi k-rem"><span>หายไป (Removed)</span><b id="diff-r-cnt">0</b></div>
+            <div class="diff-delta-band">
+              <div class="diff-delta-cell k-match"><span class="diff-kpi-lbl">ตรงกัน (Matched)</span><b id="diff-m-cnt" class="diff-kpi-val">0</b></div>
+              <div class="diff-delta-cell k-add"><span class="diff-kpi-lbl">เพิ่มใหม่ (Added)</span><b id="diff-a-cnt" class="diff-kpi-val">0</b></div>
+              <div class="diff-delta-cell k-rem"><span class="diff-kpi-lbl">หายไป (Removed)</span><b id="diff-r-cnt" class="diff-kpi-val">0</b></div>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
               <div class="diff-tabs" id="diff-tabs" role="group" aria-label="กรองผลต่าง">
@@ -461,127 +416,110 @@
         </div>
       </section>
 
-      <!-- 05 // OCR LABORATORY -->
-      <section class="ws-view" data-view="ocr-lab" aria-label="ห้องปฏิบัติการ OCR ไทยและอังกฤษ">
+      <!-- 05 // OCR LABORATORY: 45% Specimen Stage / 55% Transcript Editor -->
+      <section class="ws-view" data-view="ocr-lab" aria-label="OCR ภาษาไทยและอังกฤษ">
         <div class="ws-head">
           <div>
-            <div class="ws-kicker">05 // OPTICAL CHARACTER LABORATORY</div>
-            <h1 class="ws-title">OCR Laboratory (ไทย / อังกฤษ)</h1>
-            <p class="ws-sub">ประมวลผลภาพถ่ายจากกล้องหรือ PDF สแกนด้วย Rust WASM Preprocessing + Tesseract.js (tessdata_best) ในเครื่อง 100%</p>
+            <div class="ws-index">05 — OCR WORKBENCH</div>
+            <h1 class="ws-title">สแกนรูปภาพ / PDF เป็นเช็คลิสต์</h1>
+            <p class="ws-sub">ประมวลผลในเบราว์เซอร์ 100% ด้วย Tesseract.js (รองรับไทยและอังกฤษ)</p>
           </div>
         </div>
 
-        <div class="swiss-split">
-          <div class="cd">
-            <div class="cd-hdr">
-              <span class="cd-title">ACQUISITION &amp; PREPROCESSING <span class="tag-code">TESSERACT BEST</span></span>
+        <div class="ws-ocr-split">
+          <div class="ocr-stage-col">
+            <div class="ocr-ctrl">
+              <span class="selw">
+                <select id="ocr-lang" aria-label="ภาษาสำหรับ OCR">
+                  <option value="tha+eng">ไทย + อังกฤษ (tha+eng)</option>
+                  <option value="tha">ภาษาไทยล้วน — แนะนำสำหรับรายชื่อไทย (tha)</option>
+                  <option value="eng">English (eng)</option>
+                </select>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
+              <button type="button" id="ocr-cam-btn" class="p" title="เปิดกล้องมือถือถ่ายภาพเพื่อสแกนข้อความ">ถ่ายรูปจากกล้อง</button>
+              <button type="button" id="ocr-pick-btn">เลือกรูป / PDF สแกน</button>
+              <input type="file" id="ocr-cam-file" accept="image/*" capture="environment" class="hide">
+              <input type="file" id="ocr-file" accept="image/*,.pdf" class="hide">
             </div>
-            <div class="sync-sec">
-              <div class="ocr-ctrl">
-                <span class="selw">
-                  <select id="ocr-lang" aria-label="ภาษาสำหรับ OCR">
-                    <option value="tha+eng">ไทย + อังกฤษ (tha+eng)</option>
-                    <option value="tha">ภาษาไทยล้วน — แนะนำสำหรับรายชื่อไทย (tha)</option>
-                    <option value="eng">English (eng)</option>
-                  </select>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                </span>
-                <button type="button" id="ocr-cam-btn" class="sig" title="เปิดกล้องมือถือถ่ายภาพเพื่อสแกนข้อความ">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                  <span>ถ่ายรูปจากกล้อง</span>
-                </button>
-                <button type="button" id="ocr-pick-btn">เลือกรูป / PDF สแกน</button>
-                <input type="file" id="ocr-cam-file" accept="image/*" capture="environment" class="hide">
-                <input type="file" id="ocr-file" accept="image/*,.pdf" class="hide">
-              </div>
-              <div id="ocr-fname" class="mono dp"></div>
+            <div id="ocr-fname" class="mono dp"></div>
 
-              <div class="ocr-opts">
-                <label class="wf-meta-chk"><input type="checkbox" id="ocr-enh" checked><span>ปรับความคมชัดภาพถ่ายอัตโนมัติ (ลดแสงเงา/ตัวเพี้ยน)</span></label>
-                <label class="wf-meta-chk"><input type="checkbox" id="ocr-best" checked><span>โหมดแม่นยำสูง (Best · แคชครั้งแรกครั้งเดียว)</span></label>
-              </div>
-
-              <div id="ocr-prev-wrap" class="ocr-prev hide">
-                <div class="ocr-prev-stage">
-                  <img id="ocr-prev-img" class="ocr-prev-img" alt="ตัวอย่างภาพที่ปรับความคมชัดแล้ว">
-                  <div class="scan-beam" aria-hidden="true"></div>
-                </div>
-                <div class="ocr-prev-info" style="flex:1;min-width:0">
-                  <div id="ocr-prev-meta" class="dp" style="margin-bottom:8px"></div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <button type="button" id="ocr-rot-btn" title="หมุนภาพ 90 องศาแล้วสแกนใหม่">หมุนภาพ 90°</button>
-                    <button type="button" id="ocr-rerun-btn" title="สแกนไฟล์เดิมใหม่ตามภาษาและการตั้งค่าที่เลือก">สแกนใหม่</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="ocr-prog" class="hide" style="display:flex;flex-direction:column;gap:6px">
-                <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px">
-                  <span id="ocr-st">กำลังเตรียมตัวอ่าน OCR…</span>
-                  <b id="ocr-pct" class="mono">0%</b>
-                </div>
-                <div class="pbw"><i id="ocr-bar" style="width:0%"></i></div>
-              </div>
-              <div id="ocr-err" class="no"></div>
+            <div class="ocr-opts">
+              <label class="wf-meta-chk"><input type="checkbox" id="ocr-enh" checked><span>ปรับความคมชัดภาพถ่ายอัตโนมัติ (ลดแสงเงา/ตัวเพี้ยน)</span></label>
+              <label class="wf-meta-chk"><input type="checkbox" id="ocr-best" checked><span>โหมดแม่นยำสูง (Best · แคชครั้งแรกครั้งเดียว)</span></label>
             </div>
+
+            <div id="ocr-prev-wrap" class="ocr-prev hide">
+              <img id="ocr-prev-img" class="ocr-prev-img" alt="ตัวอย่างภาพที่ปรับความคมชัดแล้ว">
+              <div style="flex:1;min-width:0">
+                <div id="ocr-prev-meta" class="dp" style="margin-bottom:8px"></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" id="ocr-rot-btn" title="หมุนภาพ 90 องศาแล้วสแกนใหม่">หมุนภาพ 90°</button>
+                  <button type="button" id="ocr-rerun-btn" title="สแกนไฟล์เดิมใหม่ตามภาษาและการตั้งค่าที่เลือก">สแกนใหม่</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="ocr-prog" class="hide" style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px">
+                <span id="ocr-st">กำลังเตรียมตัวอ่าน OCR…</span>
+                <b id="ocr-pct" class="mono">0%</b>
+              </div>
+              <div class="pbw"><i id="ocr-bar" style="width:0%"></i></div>
+            </div>
+            <div id="ocr-err" class="no"></div>
           </div>
 
-          <div class="cd">
-            <div class="cd-hdr">
-              <span class="cd-title">EXTRACTED TEXT EDITOR <span class="tag-code">1 LINE = 1 ROW</span></span>
-            </div>
-            <div class="sync-sec">
-              <label class="dp" for="ocr-text">ข้อความที่อ่านได้ (แก้ไขได้ 1 บรรทัด = 1 รายการ)</label>
-              <textarea id="ocr-text" class="ocr-txt" placeholder="ถ่ายรูป เลือกรูปภาพ/PDF สแกน หรือวางข้อความรายชื่อที่นี่บรรทัดละ 1 รายการ..."></textarea>
-              <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
-                <button type="button" id="ocr-clr">ล้างข้อความ</button>
-                <button type="button" id="ocr-make" class="p">สร้างเช็คลิสต์จากผล OCR</button>
-              </div>
+          <div class="ocr-editor-col">
+            <label class="section-label" for="ocr-text">ข้อความที่อ่านได้ (แก้ไขได้ 1 บรรทัด = 1 รายการ)</label>
+            <textarea id="ocr-text" class="ocr-txt" placeholder="ถ่ายรูป เลือกรูปภาพ/PDF สแกน หรือวางข้อความรายชื่อที่นี่บรรทัดละ 1 รายการ..."></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+              <button type="button" id="ocr-clr">ล้างข้อความ</button>
+              <button type="button" id="ocr-make" class="p">สร้างเช็คลิสต์จากผล OCR</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 06 // HISTORY ARCHIVE -->
+      <!-- 06 // HISTORY: Full-Width Chronological Ledger -->
       <section class="ws-view" data-view="history" aria-label="ประวัติไฟล์ที่เคยใช้งาน">
         <div class="ws-head">
           <div>
-            <div class="ws-kicker">06 // CHRONOLOGICAL ARCHIVE</div>
+            <div class="ws-index">06 — ARCHIVE LEDGER</div>
             <h1 class="ws-title">ประวัติไฟล์ที่เคยใช้งาน</h1>
-            <p class="ws-sub">จัดเก็บสูงสุด 15 ไฟล์ล่าสุดในเครื่อง พร้อมซิงค์และ tombstone สำหรับการลบบน GitHub Gist</p>
+            <p class="ws-sub">จัดเก็บสูงสุด 15 ไฟล์ล่าสุดในเบราว์เซอร์ พร้อมประวัติการลบบน GitHub Gist</p>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span id="hist-up-cnt" class="tag-code">0 ไฟล์</span>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <span id="hist-up-cnt" class="mono dp">0 / 15 ไฟล์</span>
             <button type="button" id="hist-clr" class="danger">ล้างประวัติทั้งหมด</button>
           </div>
         </div>
 
-        <div class="cd">
-          <div class="tb">
-            <input type="search" id="hist-filter" placeholder="ค้นหาชื่อไฟล์หรือชื่อชีตในประวัติ...">
-          </div>
+        <div class="ws-hist-ledger">
+          <input type="search" id="hist-filter" placeholder="ค้นหาชื่อไฟล์หรือชื่อชีตในประวัติ..." style="width:100%">
           <div id="hist-list" class="hist-list"></div>
         </div>
       </section>
 
-      <!-- 07 // SYNC CENTER & SETTINGS -->
-      <section class="ws-view" data-view="sync" aria-label="ศูนย์ซิงค์ข้ามอุปกรณ์ เทมเพลต และตั้งค่า">
+      <!-- 07 // SYNC CENTER: 3 Horizontal Editorial Configuration Bands -->
+      <section class="ws-view" data-view="sync" aria-label="ซิงค์ข้ามอุปกรณ์ เทมเพลต และตั้งค่า">
         <div class="ws-head">
           <div>
-            <div class="ws-kicker">07 // SYNC CENTER, TEMPLATES &amp; DIAGNOSTICS</div>
-            <h1 class="ws-title">ซิงค์ข้ามอุปกรณ์ &amp; ตั้งค่าระบบ</h1>
-            <p class="ws-sub">เชื่อมต่อด้วย Private GitHub Gist เพื่อซิงค์ประวัติ ผลการเช็ค และเทมเพลตส่วนตัวระหว่างอุปกรณ์ผ่าน QR</p>
+            <div class="ws-index">07 — SYNC &amp; SYSTEM</div>
+            <h1 class="ws-title">ซิงค์ข้ามอุปกรณ์และตั้งค่า</h1>
+            <p class="ws-sub">เชื่อมต่อ Private GitHub Gist เพื่อซิงค์ประวัติ รายการที่เช็ค และเทมเพลตระหว่างอุปกรณ์</p>
           </div>
         </div>
 
-        <div class="swiss-equal">
-          <div class="cd">
-            <div class="cd-hdr">
-              <span class="cd-title">GITHUB GIST SYNC <span class="tag-code">PRIVATE GIST</span></span>
-            </div>
-
+        <!-- Band 1: GitHub Gist Sync & QR Pairing -->
+        <div class="sync-band">
+          <div>
+            <div class="section-label">01 / GIST SYNC</div>
+            <h2 class="sync-band-title" style="margin-top:4px">เชื่อมต่อ GitHub Gist ส่วนตัว</h2>
+            <p class="dp" style="margin-top:6px">ใช้ Personal Access Token สิทธิ์ gist เท่านั้น ข้อมูลถูกเก็บใน Gist ส่วนตัวของคุณ</p>
+          </div>
+          <div>
             <div id="sync-setup" class="sync-sec">
-              <p class="dp">เชื่อมต่อด้วย GitHub Gist ส่วนตัว (Private Gist) เพื่อซิงค์ประวัติและรายการที่เช็คระหว่างคอมพิวเตอร์กับโทรศัพท์ได้ทุกที่</p>
               <div>
                 <a class="sync-link" href="https://github.com/settings/tokens/new?description=FolioCheck%20Sync&scopes=gist" target="_blank" rel="noopener noreferrer">1. สร้าง GitHub Token (เลือกสิทธิ์ gist ให้อัตโนมัติ) ↗</a>
               </div>
@@ -594,23 +532,14 @@
                 <input id="sync-gid" class="sync-inp" type="text" placeholder="เว้นว่างไว้ ระบบจะค้นหา/สร้างให้อัตโนมัติ" style="margin-top:8px">
               </details>
               <div id="sync-err" class="sync-err" role="alert"></div>
-              <button id="sync-connect" class="p" type="button">เชื่อมต่อและซิงค์</button>
+              <div><button id="sync-connect" class="p" type="button">เชื่อมต่อและซิงค์</button></div>
             </div>
 
             <div id="sync-connected" class="sync-sec hide">
               <div class="sync-info">
-                <div class="sync-row">
-                  <span>บัญชีที่เชื่อมต่อ</span>
-                  <strong id="sync-user" class="mono">-</strong>
-                </div>
-                <div class="sync-row">
-                  <span>Private Gist</span>
-                  <span id="sync-gid-lbl" class="mono dp">-</span>
-                </div>
-                <div class="sync-row">
-                  <span>ซิงค์ล่าสุด</span>
-                  <span id="sync-last" class="rel-t mono dp">-</span>
-                </div>
+                <div class="sync-row"><span>บัญชีที่เชื่อมต่อ</span><strong id="sync-user" class="mono">-</strong></div>
+                <div class="sync-row"><span>Private Gist</span><span id="sync-gid-lbl" class="mono dp">-</span></div>
+                <div class="sync-row"><span>ซิงค์ล่าสุด</span><span id="sync-last" class="rel-t mono dp">-</span></div>
               </div>
               <div id="sync-err2" class="sync-err" role="alert"></div>
               <div class="sync-btns">
@@ -620,48 +549,42 @@
               </div>
               <div id="qr-box" class="qr-wrap hide">
                 <div class="qr-frame" id="qr-svg" aria-label="QR Code สำหรับเชื่อมต่ออุปกรณ์"></div>
-                <p class="qr-warn">ใช้กล้องโทรศัพท์สแกน QR นี้เพื่อเชื่อมต่อข้อมูลเดียวกันทันที<br>(ลิงก์มีสิทธิ์เข้าถึง Gist ส่วนตัว ใช้เฉพาะอุปกรณ์ของคุณเท่านั้น)</p>
-                <button id="sync-copy-link" type="button" style="width:100%">คัดลอกลิงก์เชื่อมต่อ</button>
+                <p class="qr-warn">ใช้กล้องโทรศัพท์สแกน QR นี้เพื่อเชื่อมต่อข้อมูลเดียวกันทันที (ลิงก์มีสิทธิ์เข้าถึง Gist ส่วนตัว)</p>
+                <button id="sync-copy-link" type="button">คัดลอกลิงก์เชื่อมต่อ</button>
               </div>
             </div>
           </div>
+        </div>
 
-          <div style="display:flex;flex-direction:column;gap:20px">
-            <div class="cd">
-              <div class="cd-hdr">
-                <span class="cd-title">WORKFLOW TEMPLATES <span class="tag-code">SYNCED</span></span>
+        <!-- Band 2: Workflow Templates -->
+        <div class="sync-band">
+          <div>
+            <div class="section-label">02 / TEMPLATES</div>
+            <h2 class="sync-band-title" style="margin-top:4px">เทมเพลตขั้นตอนส่วนตัว</h2>
+            <p class="dp" style="margin-top:6px">ซิงค์ข้ามอุปกรณ์ร่วมกับ Gist โดยอัตโนมัติ</p>
+          </div>
+          <div id="sync-tpl-list" class="rr-list"></div>
+        </div>
+
+        <!-- Band 3: Theme & System Diagnostics -->
+        <div class="sync-band">
+          <div>
+            <div class="section-label">03 / APPEARANCE &amp; CORE</div>
+            <h2 class="sync-band-title" style="margin-top:4px">ธีมและสถานะระบบ</h2>
+            <p class="dp" style="margin-top:6px">บันทึกค่าธีมลงในเครื่อง (att:theme) และรองรับการทำงานออฟไลน์</p>
+          </div>
+          <div class="sync-sec">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div><span class="dp">ธีมปัจจุบัน: </span><strong id="sync-theme-lbl" class="mono">Dark (#101010)</strong></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" data-set-theme="dark">Dark (#101010)</button>
+                <button type="button" data-set-theme="light">Light (#F3F0E8)</button>
               </div>
-              <div id="sync-tpl-list" class="sync-sec"></div>
             </div>
-
-            <div class="cd">
-              <div class="cd-hdr">
-                <span class="cd-title">APPEARANCE &amp; DIAGNOSTICS <span class="tag-code">SYSTEM</span></span>
-              </div>
-              <div class="sync-sec">
-                <div class="sync-row">
-                  <span>ธีมปัจจุบัน</span>
-                  <strong id="sync-theme-lbl" class="mono">Dark Mode (Void)</strong>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button type="button" data-set-theme="dark">Dark Mode (#080D17)</button>
-                  <button type="button" data-set-theme="light">Light Mode (Paper)</button>
-                </div>
-                <div class="sync-info" style="margin-top:4px">
-                  <div class="sync-row">
-                    <span>Compute Core</span>
-                    <span id="diag-wasm" class="mono dp">Checking…</span>
-                  </div>
-                  <div class="sync-row">
-                    <span>PWA / Offline</span>
-                    <span id="diag-offline" class="mono dp">Checking…</span>
-                  </div>
-                  <div class="sync-row">
-                    <span>Storage Mode</span>
-                    <span class="mono dp">100% Client LocalStorage</span>
-                  </div>
-                </div>
-              </div>
+            <div class="sync-info">
+              <div class="sync-row"><span>Compute Core</span><span id="diag-wasm" class="mono dp">Checking…</span></div>
+              <div class="sync-row"><span>PWA / Offline</span><span id="diag-offline" class="mono dp">Checking…</span></div>
+              <div class="sync-row"><span>Data Policy</span><span class="mono dp">100% Client LocalStorage</span></div>
             </div>
           </div>
         </div>
@@ -670,7 +593,7 @@
   </div>
 </div>
 
-<!-- Mobile Bottom Spatial Dock -->
+<!-- Mobile Bottom Index Bar -->
 <nav class="mobile-dock" aria-label="แถบนำทางมือถือ">
   <button type="button" class="dock-btn active" data-nav="home"><span class="dock-code">01</span><span class="dock-lbl">หน้าหลัก</span></button>
   <button type="button" class="dock-btn" data-nav="checklist"><span class="dock-code">02</span><span class="dock-lbl">เช็คลิสต์</span></button>
@@ -683,7 +606,7 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- Layered Utility Modals -->
+<!-- Modals -->
 <dialog id="dlg" aria-labelledby="dt">
   <h3 id="dt" class="disp"></h3>
   <p id="dm" class="dp" style="margin-top:8px"></p>
