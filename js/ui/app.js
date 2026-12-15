@@ -1404,6 +1404,39 @@
       summary();
     });
 
+    var colDd = document.querySelector(".dd");
+    function clampColPanel() {
+      if (!colDd || !colDd.open) return;
+      var pn = colDd.querySelector(".pn");
+      if (!pn) return;
+      pn.style.left = "0";
+      pn.style.right = "auto";
+      var pad = 14;
+      var vw = document.documentElement.clientWidth || root.innerWidth || 360;
+      var rect = pn.getBoundingClientRect();
+      var shift = 0;
+      if (rect.right > vw - pad) {
+        shift = vw - pad - rect.right;
+        if (rect.left + shift < pad) shift = pad - rect.left;
+      } else if (rect.left < pad) {
+        shift = pad - rect.left;
+      }
+      if (shift !== 0) pn.style.left = Math.round(shift) + "px";
+    }
+    if (colDd) {
+      colDd.addEventListener("toggle", clampColPanel);
+      if (typeof MutationObserver === "function") {
+        new MutationObserver(clampColPanel).observe(colDd, {
+          attributes: true,
+          attributeFilter: ["open"],
+        });
+      }
+      root.addEventListener("resize", clampColPanel);
+      document.addEventListener("click", function (e) {
+        if (colDd.open && !colDd.contains(e.target)) colDd.open = false;
+      });
+    }
+
     $("chips").addEventListener("change", function () {
       d.LC = [].slice
         .call($("chips").querySelectorAll("input:checked"))
